@@ -173,7 +173,7 @@ void DrawGraph::draw_graph(Graph& graph, bool bold, uint32_t color, sci_calc::Sc
         else {
             ans = graph.points[displayX2posX(x1)];
         }
-        if (std::isnan(ans.real()) || std::abs(ans.imag()) > 1e-15) continue;
+        if (std::isnan(ans.real()) || std::abs(ans.imag()) > 1e-6 * std::abs(ans.real())) continue;
         y1 = posY2displayY(ans.real());
         break;
     }
@@ -189,7 +189,7 @@ void DrawGraph::draw_graph(Graph& graph, bool bold, uint32_t color, sci_calc::Sc
             ans = graph.points[displayX2posX(x2)];
         }
         y2 = posY2displayY(ans.real());
-        if (y2 != GRAPH_NAN && std::abs(ans.imag()) < 1e-15) {
+        if (y2 != GRAPH_NAN && std::abs(ans.imag()) <= 1e-6 * std::abs(ans.real())) {
             if (y1 == GRAPH_NAN) y1 = y2;
             bmp::drawLine(this->draw_buffer.data(), width, height, x1, y1, x2, y2, lw, color);
             y1 = y2;

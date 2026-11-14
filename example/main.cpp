@@ -6,7 +6,8 @@ int main(void) {
     sci_calc::SciCalc calc;
     draw_graph::DrawGraph plot(400, 300);
 
-    plot.iplot("x^2+y^2-4");
+    plot.plot("2*x^3", "x");
+    plot.plot("x^3", "x");
     plot.refresh(calc);
     bmp::save32bitBMP("result0.bmp", 400, 300, plot.get_draw_buffer());
 
