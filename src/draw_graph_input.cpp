@@ -61,7 +61,9 @@ int DrawGraph::process_input(std::string str) {
 }
 
 int DrawGraph::process_touch(int x, int y) {
-    // TODO
+    // TODO:
+    (void)x;
+    (void)y;
     return 0;
 }
 int DrawGraph::process_drag(int dx, int dy) {

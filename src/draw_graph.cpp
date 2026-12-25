@@ -3,7 +3,6 @@
 #include <DotFont/dot_font_x11y23.bmp.hpp>
 #include <MathRenderer/bmp.hpp>
 #include <SciCalc/sci_calc.hpp>
-#include <SciCalc/sci_calc_define.hpp>
 #include <cmath>
 #include <cstdint>
 #include "DrawGraph/draw_graph_defines.hpp"
@@ -34,13 +33,13 @@ uint32_t* DrawGraph::get_draw_buffer() {
 
 void DrawGraph::zoom(double mag) {
     int old_scale = this->scale;
-    this->scale *= mag;
+    this->scale = this->scale * mag;
     if (mag > 1.0 && old_scale == this->scale) this->scale++;
     if (mag < 1.0 && old_scale == this->scale) this->scale--;
     if (this->scale < SCALE_MIN) this->scale = SCALE_MIN;
     if (this->scale > SCALE_MAX) this->scale = SCALE_MAX;
-    this->offsetX *= (double)this->scale / (double)old_scale;
-    this->offsetY *= (double)this->scale / (double)old_scale;
+    this->offsetX = this->offsetX * (double)this->scale / (double)old_scale;
+    this->offsetY = this->offsetY * (double)this->scale / (double)old_scale;
 }
 void DrawGraph::shift(int dx, int dy) {
     this->offsetX += dx;
@@ -163,6 +162,7 @@ void DrawGraph::draw_graph(Graph& graph, bool bold, uint32_t color, sci_calc::Sc
         var += str;
     }
     sci_calc::Complex memory = calc.get_memory(var);
+    y1 = 0;
     for (x1 = 0; x1 < this->width; x1++) {
         sci_calc::Complex ans = 0.0;
         if (!graph.points.count(displayX2posX(x1))) {
@@ -308,7 +308,7 @@ void DrawGraph::plot(const std::vector<math_renderer::Token>& input, const std::
     graph.color = color;
     graph.lineWidth = this->lineWidth;
     this->graphs.push_back(graph);
-    this->cursor = this->graphs.size() - 1;
+    this->cursor = (int)this->graphs.size() - 1;
 }
 void DrawGraph::plot(const std::string& formula, const std::string& var) {
     plot(formula, var, 0);
@@ -322,7 +322,7 @@ void DrawGraph::plot(const std::string& formula, const std::string& var, uint32_
     graph.color = color;
     graph.lineWidth = this->lineWidth;
     this->graphs.push_back(graph);
-    this->cursor = this->graphs.size() - 1;
+    this->cursor = (int)this->graphs.size() - 1;
 }
 void DrawGraph::iplot(const std::vector<math_renderer::Token>& input) {
     iplot(input, 0);
@@ -341,7 +341,7 @@ void DrawGraph::iplot(const std::vector<math_renderer::Token>& input, uint32_t c
     graph.color = color;
     graph.lineWidth = this->lineWidth;
     this->graphs.push_back(graph);
-    this->cursor = this->graphs.size() - 1;
+    this->cursor = (int)this->graphs.size() - 1;
 }
 void DrawGraph::iplot(const std::string& formula) {
     iplot(formula, 0);
@@ -355,7 +355,7 @@ void DrawGraph::iplot(const std::string& formula, uint32_t color) {
     graph.color = color;
     graph.lineWidth = this->lineWidth;
     this->graphs.push_back(graph);
-    this->cursor = this->graphs.size() - 1;
+    this->cursor = (int)this->graphs.size() - 1;
 }
 
 void DrawGraph::insert_var_name(const std::string& str) {
@@ -399,7 +399,7 @@ int DrawGraph::refresh(sci_calc::SciCalc& calc) {
             math_renderer::insert_input(input, cur, "equal");
         }
         if (graphs[cursor].type == IMPLICIT_2D) {
-            int cur = input.size();
+            int cur = (int)input.size();
             math_renderer::insert_input(input, cur, "equal");
             math_renderer::insert_input(input, cur, "0");
         }

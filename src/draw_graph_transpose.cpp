@@ -8,14 +8,14 @@ int DrawGraph::posX2displayX(double x) {
     double displayX = this->width / 2.0 + x * this->scale - this->offsetX;
     if (displayX < -GRAPH_INFINITY) return -GRAPH_INFINITY;
     if (displayX > GRAPH_INFINITY) return GRAPH_INFINITY;
-    return std::round(displayX);
+    return (int)std::round(displayX);
 }
 int DrawGraph::posY2displayY(double y) {
     if (std::isnan(y)) return GRAPH_NAN;
     double displayY = this->height / 2.0 - y * this->scale + this->offsetY;
     if (displayY < -GRAPH_INFINITY) return -GRAPH_INFINITY;
     if (displayY > GRAPH_INFINITY) return GRAPH_INFINITY;
-    return std::round(displayY);
+    return (int)std::round(displayY);
 }
 
 double DrawGraph::displayX2posX(int x) {

@@ -63,7 +63,7 @@ int DrawGraph::get_number_width(double num) {
 #else
     sprintf_s(buff, sizeof(buff), "%g", num);
 #endif
-    return strlen(buff) * math_renderer::BASE_W;
+    return (int)strlen(buff) * math_renderer::BASE_W;
 }
 
 int DrawGraph::draw_char(int posX, int posY, char c, uint32_t color) {

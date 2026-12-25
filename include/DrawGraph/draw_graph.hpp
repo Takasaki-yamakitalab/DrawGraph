@@ -3,7 +3,6 @@
 
 #include <SciCalc/sci_calc.hpp>
 #include <MathRenderer/math_renderer.hpp>
-#include <SciCalc/sci_calc_define.hpp>
 #include <unordered_map>
 #include "draw_graph_defines.hpp"
 
